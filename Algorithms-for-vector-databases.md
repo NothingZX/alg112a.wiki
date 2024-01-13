@@ -70,3 +70,28 @@ When selecting an algorithm for a vector database, the choice often depends on t
   models.
 
 To use Faiss, you can install it through Python's package manager, pip, and then incorporate it into your application for efficient vector similarity search operations.
+
+> Here the code 
+
+```
+import faiss
+import numpy as np
+
+# Generate a random dataset of vectors
+dimension = 128
+num_vectors = 10000
+dataset = np.random.random((num_vectors, dimension)).astype('float32')
+
+# Build an index using Faiss
+index = faiss.IndexFlatL2(dimension)  # L2 distance (Euclidean distance) index
+index.add(dataset)
+
+# Query for the nearest neighbors
+query_vector = np.random.random((1, dimension)).astype('float32')
+k = 5  # Number of nearest neighbors to retrieve
+distances, neighbors = index.search(query_vector, k)
+
+print("Query Vector:", query_vector)
+print("Nearest Neighbors:", dataset[neighbors[0]])
+print("Distances:", distances[0])
+```
